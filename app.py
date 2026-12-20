@@ -6,6 +6,8 @@ from research import load, compare, DATA
 import live
 import recovery
 import forecast_ui
+from visuals import draw, line, BLUE, RED, TEAL
+import plotly.graph_objects as go
 
 st.set_page_config(page_title="TimeSeries AI", layout="wide", page_icon=":material/monitoring:")
 st.html("<style>" + Path(__file__).with_name("style.css").read_text() + "</style>")
@@ -103,14 +105,17 @@ def metrics(items):
     st.html(f'<div class="stats count{len(items)}">{cards}</div>')
 
 
-def dashboard():
+def dashboard(active):
     with st.container(horizontal=True, vertical_alignment="center"):
         st.title("Dashboard", width="content")
-        if not hourly.empty and not summary.empty:
+        if active is not None or (not hourly.empty and not summary.empty):
             st.html('<div class="status">Research Data Loaded</div>', width="content")
         st.space("stretch")
         st.button("Start New Analysis", icon=":material/add:", type="primary",
                   on_click=navigate, args=("Upload Dataset",))
+    if active:
+        current(active,False)
+        return
     st.caption("UCI household electricity consumption · December 2006 – November 2010")
     total = hourly["size"].sum()
     missing = total - hourly["count"].sum()
@@ -194,17 +199,87 @@ def results():
             st.download_button(path.name, path.read_bytes(), path.name, "text/csv")
 
 
+def current(a,detail):
+    if not a:
+        st.info("Upload a dataset and click Analyze Dataset to see current results.")
+        forecast_ui.action(navigate,"Upload Dataset","Configure dataset")
+        return
+    original=a["original"]
+    damaged=a.get("simulated",original)
+    natural=int(a["natural"].sum())
+    missing=int(damaged.isna().sum())
+    rec=a.get("recovery")
+    forecast=rec.get("forecast") if rec else None
+    st.text(f"{workspace['name']} · {a['target']} · {a['unit'] or 'unit unspecified'} · {a['aggregation']} frequency")
+    metrics([("Observations",f"{len(original):,}"),("Naturally missing",f"{natural:,}"),
+             ("Artificially removed",f"{missing-natural:,}"),("Total missing",f"{missing/len(original):.2%}")])
+    if a.get("settings"):
+        pattern,_,pct,length,seed=a["settings"]
+        st.caption(f"{pattern} · {pct:g}% requested · Seed {seed}" + (f" · {length} steps per block" if pattern.startswith("Continuous") else ""))
+    fig=go.Figure()
+    line(fig,original,"Original",BLUE)
+    if "simulated" in a:
+        line(fig,damaged,"After removal",RED)
+    if forecast:
+        method=forecast["winner"][0]
+        line(fig,rec["filled"][method],"Recovered · "+method,TEAL)
+    draw(fig,"Target history",a["unit"])
+    if not rec:
+        st.info("Run imputation to compare recovered values and enable forecasting.")
+        forecast_ui.action(navigate,"Missing Value Imputation","Go to imputation")
+        return
+    table=rec["table"]
+    st.subheader("Imputation comparison")
+    st.caption("Recovered counts include natural and artificial gaps. Errors use shared artificial validation gaps only.")
+    if detail:
+        st.dataframe(table,hide_index=True,width="stretch")
+        st.download_button("Download imputation comparison CSV",table.to_csv(index=False),"imputation.csv","text/csv")
+    fig=go.Figure(go.Bar(x=table.Technique,y=table.Recovered,marker_color=TEAL,text=table.Recovered))
+    draw(fig,"Recovered observations","Steps")
+    if not forecast:
+        st.info("Run AI Forecasting to see validation rankings and held-out results.")
+        forecast_ui.action(navigate,"AI Forecasting","Go to forecasting")
+    elif detail:
+        forecast_ui.comparison(a,navigate)
+    else:
+        forecast_ui.summary(forecast)
+        forecast_ui.historical(forecast)
+        forecast_ui.action(navigate,"Research Results","View research results")
+
+
+workspace=st.session_state.get("workspace",{})
+active=workspace.get("analysis")
 if page in live.STAGES:
     live.progress(page)
+    if active and page in live.STAGES[2:]:
+        st.text(workspace["name"])
 
-if page in ["Dashboard", "Research Results"]:
+if page=="Research Results":
+    tabs=["Current Analysis","Original Research"]
+    now,offline=st.tabs(tabs,default=tabs[0] if workspace else tabs[1],on_change="rerun",
+                        key=f"research_{st.session_state.get('run_id',0)}_{st.session_state.get('version',0)}")
+    if now.open:
+        with now:
+            current(active,True)
+
+if (page=="Dashboard" and not workspace) or (page=="Research Results" and offline.open):
     hourly, files = load()
     ml, summary, best_test, best_val = compare(files)
     avg = summary.mean(numeric_only=True)
     mapping = {s: s.replace("_", " ").title() + "%" for s in summary.index}
     labels = list(mapping.values())
     display = summary.rename(index=mapping)
-    dashboard() if page == "Dashboard" else results()
+    if page=="Research Results":
+        with offline:
+            results()
+if page=="Dashboard":
+    if workspace and not active:
+        st.title("Dashboard")
+        current(None,False)
+    else:
+        dashboard(active)
+elif page=="Research Results":
+    pass
 elif page == "Upload Dataset":
     live.upload(navigate)
 elif page == "Data Exploration":

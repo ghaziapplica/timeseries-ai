@@ -30,10 +30,12 @@ def defaults(df):
     date = next((lookup[k] for k in ("datetime", "timestamp", "date_time", "date", "time")
                  if k in lookup), fallback)
     clock = lookup.get("time") if date.lower() == "date" else None
+    if date.lower() == "dteday":
+        clock = lookup.get("hr")
     candidates = [c for c in df if c not in (date, clock)]
     if not candidates:
         raise ValueError("Include a target column alongside the timestamps.")
-    preferred = next((lookup[k] for k in ("global_active_power", "target", "value", "mean")
+    preferred = next((lookup[k] for k in ("global_active_power", "target", "value", "mean", "cnt")
                       if lookup.get(k) in candidates), None)
     target = preferred or max(candidates, key=lambda c: pd.to_numeric(
         df[c].head(2000), errors="coerce").count())
@@ -47,7 +49,10 @@ def analyze(df, date, clock, target, dayfirst, aggregation, cadence):
     if text.head(32).str.fullmatch(r"\d{1,2}:\d{2}(:\d{2})?").any():
         raise ValueError("A time alone needs a separate date column.")
     if clock:
-        text = text + " " + df[clock].astype("string")
+        timestring = df[clock].astype("string")
+        if clock.lower() in ("hr","hour") and timestring.str.fullmatch(r"\d{1,2}").all():
+            timestring = timestring.str.zfill(2) + ":00"
+        text = text + " " + timestring
     fmt = "%d/%m/%Y %H:%M:%S" if dayfirst and clock and text.iloc[:20].str.fullmatch(
         r"\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}").all() else "mixed"
     if text.head(32).str.match(r"^\d{4}[-/]").all():

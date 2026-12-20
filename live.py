@@ -133,7 +133,7 @@ def simulation(a):
     st.subheader("Simulate Missing Data")
     st.caption("Applies to the full processed series. Each run starts from the untouched original. Percentages target observed steps. Only complete blocks are removed and adjacent blocks can merge.")
     series = a["original"]
-    previous = a.get("settings", ["Random missing","5%",5.0,6,42])
+    previous = a.get("simulation_controls", a.get("settings", ["Random missing","5%",5.0,6,42]))
     patterns = ["Random missing","Continuous block missing"]
     rates = ["5%","10%","20%","Custom"]
     left,right = st.columns(2)
@@ -144,6 +144,12 @@ def simulation(a):
     length = left.number_input("Block length (steps)",1,5000000,previous[3],disabled=pattern==patterns[0])
     seed = right.number_input("Random seed",0,4294967295,previous[4])
     left,right = st.columns(2)
+    controls = [pattern,rate,pct,length,seed]
+    if controls != previous:
+        for key in ("artificial","simulated","settings","recovery"):
+            a.pop(key,None)
+        st.info("Settings changed. Generate missing data to apply them.")
+    a["simulation_controls"] = controls
     if left.button("Generate Missing Data",type="primary"):
         a.pop("recovery",None)
         a["settings"] = [pattern,rate,pct,length,seed]

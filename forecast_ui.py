@@ -77,7 +77,7 @@ def summary(r):
         download(r,r["table"].head(1),"Selected model performance CSV","selected")
         download(r,r["history"].reset_index(),"Actual versus predicted CSV","predictions")
         download(r,r["base"],"Baseline comparison CSV","baselines")
-        if "future" in r and st.session_state.page=="Model Comparison":
+        if "future" in r and st.session_state.page in ("Model Comparison","Research Results"):
             download(r,r["future"],"Future forecast CSV","future_results")
 
 

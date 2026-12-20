@@ -39,12 +39,12 @@ def historical(r):
     fig=go.Figure()
     for key,color,dash in [("Actual",BLUE,"solid"),("Predicted",TEAL,"solid"),("Naive","#64748b","dash")]:
         plot_series(fig,history[key],key,color,dash)
-    draw(fig,"Actual vs Predicted Consumption",r["config"]["unit"],495)
+    draw(fig,"Actual vs Predicted · "+r["config"]["target"],r["config"]["unit"],495)
 
 
 @st.fragment
 def outlook(a,r):
-    st.subheader("Forecast Future Consumption")
+    st.subheader("Forecast Future · "+a["target"])
     step=frequency(a)
     options={1:"Next 1 hour",6:"Next 6 hours",12:"Next 12 hours",24:"Next 24 hours",
              48:"Next 48 hours",168:"Next 7 days"} if step==pd.Timedelta(hours=1) else {
