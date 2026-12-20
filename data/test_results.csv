@@ -1,0 +1,156 @@
+Scenario,Imputation,Model,Test MAE
+random_5,Forward Fill,Naive,0.39621279306487833
+random_5,Forward Fill,Linear Regression,0.3650374260701172
+random_5,Forward Fill,Random Forest,0.33762342878927876
+random_5,Forward Fill,XGBoost,0.3355379933771525
+random_5,Forward Fill,SVR,0.3364423563281056
+random_5,Mean,Naive,0.39874241626626006
+random_5,Mean,Linear Regression,0.37278678111882324
+random_5,Mean,Random Forest,0.34459162035788365
+random_5,Mean,XGBoost,0.3428272605526787
+random_5,Mean,SVR,0.34043209952643766
+random_5,Median,Naive,0.3956082810735833
+random_5,Median,Linear Regression,0.3686501938163007
+random_5,Median,Random Forest,0.3389261211350033
+random_5,Median,XGBoost,0.33698022915520803
+random_5,Median,SVR,0.34006806697449893
+random_5,Seasonal Fill,Naive,0.39828335489600813
+random_5,Seasonal Fill,Linear Regression,0.36854029902019114
+random_5,Seasonal Fill,Random Forest,0.33986540663733034
+random_5,Seasonal Fill,XGBoost,0.33876647078658007
+random_5,Seasonal Fill,SVR,0.33761832998491526
+random_5,KNN,Naive,0.3959084211513804
+random_5,KNN,Linear Regression,0.3662389869537796
+random_5,KNN,Random Forest,0.3406343535891857
+random_5,KNN,XGBoost,0.3383332728285975
+random_5,KNN,SVR,0.33633844064251195
+block_5,Forward Fill,Naive,0.39839507474348956
+block_5,Forward Fill,Linear Regression,0.3670663661164768
+block_5,Forward Fill,Random Forest,0.3384038112858455
+block_5,Forward Fill,XGBoost,0.3382826268891408
+block_5,Forward Fill,SVR,0.34095442716359564
+block_5,Mean,Naive,0.39859322366010036
+block_5,Mean,Linear Regression,0.36960360295166605
+block_5,Mean,Random Forest,0.3449633370083012
+block_5,Mean,XGBoost,0.3435938343603402
+block_5,Mean,SVR,0.34152783021068467
+block_5,Median,Naive,0.3959358748925679
+block_5,Median,Linear Regression,0.3663361292829496
+block_5,Median,Random Forest,0.3400019111418177
+block_5,Median,XGBoost,0.33901878811252223
+block_5,Median,SVR,0.3404442581600373
+block_5,Seasonal Fill,Naive,0.39444514740187564
+block_5,Seasonal Fill,Linear Regression,0.364080491585692
+block_5,Seasonal Fill,Random Forest,0.33390426459214545
+block_5,Seasonal Fill,XGBoost,0.3337169604208955
+block_5,Seasonal Fill,SVR,0.3361809288219113
+block_5,KNN,Naive,0.3928388438061108
+block_5,KNN,Linear Regression,0.36308387180646656
+block_5,KNN,Random Forest,0.33663675251693403
+block_5,KNN,XGBoost,0.33570533727323465
+block_5,KNN,SVR,0.3356595380005729
+random_10,Forward Fill,Naive,0.40482219452135576
+random_10,Forward Fill,Linear Regression,0.3723496439022586
+random_10,Forward Fill,Random Forest,0.3456923416091403
+random_10,Forward Fill,XGBoost,0.3429970477738139
+random_10,Forward Fill,SVR,0.34369689117014746
+random_10,Mean,Naive,0.4078658142831231
+random_10,Mean,Linear Regression,0.38677685345798724
+random_10,Mean,Random Forest,0.3574281809211085
+random_10,Mean,XGBoost,0.3550407981303798
+random_10,Mean,SVR,0.34956660904453785
+random_10,Median,Naive,0.40308271698052567
+random_10,Median,Linear Regression,0.38046710229244746
+random_10,Median,Random Forest,0.3505317130488553
+random_10,Median,XGBoost,0.3476407395712489
+random_10,Median,SVR,0.3530923240484867
+random_10,Seasonal Fill,Naive,0.40545239913795617
+random_10,Seasonal Fill,Linear Regression,0.3774984308121195
+random_10,Seasonal Fill,Random Forest,0.3505104474791772
+random_10,Seasonal Fill,XGBoost,0.3483588608805976
+random_10,Seasonal Fill,SVR,0.3475627511081805
+random_10,KNN,Naive,0.40014084490770274
+random_10,KNN,Linear Regression,0.3725361883577751
+random_10,KNN,Random Forest,0.34749674269614134
+random_10,KNN,XGBoost,0.3467652085155527
+random_10,KNN,SVR,0.34590167269859684
+block_10,Forward Fill,Naive,0.4162303503644916
+block_10,Forward Fill,Linear Regression,0.3808127463938804
+block_10,Forward Fill,Random Forest,0.3553470746938366
+block_10,Forward Fill,XGBoost,0.351652137402592
+block_10,Forward Fill,SVR,0.3576336839587571
+block_10,Mean,Naive,0.41360135337292947
+block_10,Mean,Linear Regression,0.38454716146369994
+block_10,Mean,Random Forest,0.36269705862825796
+block_10,Mean,XGBoost,0.35985424345995587
+block_10,Mean,SVR,0.3571563233230932
+block_10,Median,Naive,0.4071043185228968
+block_10,Median,Linear Regression,0.3772874964618362
+block_10,Median,Random Forest,0.354119553491008
+block_10,Median,XGBoost,0.3527048080749354
+block_10,Median,SVR,0.35322877679510534
+block_10,Seasonal Fill,Naive,0.4017245840925001
+block_10,Seasonal Fill,Linear Regression,0.37132701087790626
+block_10,Seasonal Fill,Random Forest,0.34414782250806436
+block_10,Seasonal Fill,XGBoost,0.3409800072339178
+block_10,Seasonal Fill,SVR,0.3434896356293338
+block_10,KNN,Naive,0.3995143504110052
+block_10,KNN,Linear Regression,0.3694179616961696
+block_10,KNN,Random Forest,0.3419864074798877
+block_10,KNN,XGBoost,0.34169007164780296
+block_10,KNN,SVR,0.33772879260220523
+random_20,Forward Fill,Naive,0.42650272123199406
+random_20,Forward Fill,Linear Regression,0.38785271121818093
+random_20,Forward Fill,Random Forest,0.36381133594383636
+random_20,Forward Fill,XGBoost,0.359243895198419
+random_20,Forward Fill,SVR,0.3623377402436447
+random_20,Mean,Naive,0.4330618818916781
+random_20,Mean,Linear Regression,0.4153326525493034
+random_20,Mean,Random Forest,0.38778345136395365
+random_20,Mean,XGBoost,0.3820897742062819
+random_20,Mean,SVR,0.37601023284592505
+random_20,Median,Naive,0.4203699622018488
+random_20,Median,Linear Regression,0.40147086480675714
+random_20,Median,Random Forest,0.37164677979094896
+random_20,Median,XGBoost,0.36724883511669193
+random_20,Median,SVR,0.3789990802968112
+random_20,Seasonal Fill,Naive,0.4265601297543032
+random_20,Seasonal Fill,Linear Regression,0.39152385887593394
+random_20,Seasonal Fill,Random Forest,0.36934464202127903
+random_20,Seasonal Fill,XGBoost,0.36430851273257314
+random_20,Seasonal Fill,SVR,0.36155414681493414
+random_20,KNN,Naive,0.41439050821039064
+random_20,KNN,Linear Regression,0.38397285676268683
+random_20,KNN,Random Forest,0.36143445699215965
+random_20,KNN,XGBoost,0.35767748880975964
+random_20,KNN,SVR,0.35645251968582814
+block_20,Forward Fill,Naive,0.44785350660985
+block_20,Forward Fill,Linear Regression,0.4066410641653227
+block_20,Forward Fill,Random Forest,0.38848709300421436
+block_20,Forward Fill,XGBoost,0.37976900688107157
+block_20,Forward Fill,SVR,0.39441047747993196
+block_20,Mean,Naive,0.43563590057951757
+block_20,Mean,Linear Regression,0.4070506375465515
+block_20,Mean,Random Forest,0.39145997231578555
+block_20,Mean,XGBoost,0.38676044353258715
+block_20,Mean,SVR,0.38687659629473103
+block_20,Median,Naive,0.4223805284842229
+block_20,Median,Linear Regression,0.3926288723769851
+block_20,Median,Random Forest,0.37612062736999224
+block_20,Median,XGBoost,0.3739222163718553
+block_20,Median,SVR,0.37578313238368327
+block_20,Seasonal Fill,Naive,0.42009851296479017
+block_20,Seasonal Fill,Linear Regression,0.38509495176075004
+block_20,Seasonal Fill,Random Forest,0.35905877029578076
+block_20,Seasonal Fill,XGBoost,0.35651052904692393
+block_20,Seasonal Fill,SVR,0.3605058325202912
+block_20,KNN,Naive,0.4115569252339792
+block_20,KNN,Linear Regression,0.3794723188639037
+block_20,KNN,Random Forest,0.3543468489743618
+block_20,KNN,XGBoost,0.353472664942471
+block_20,KNN,SVR,0.3477063135563219
+no_missing,None,Naive,0.38835039616967193
+no_missing,None,Linear Regression,0.3592575616454751
+no_missing,None,Random Forest,0.3306134410059272
+no_missing,None,XGBoost,0.32958726369634134
+no_missing,None,SVR,0.3302137878647469

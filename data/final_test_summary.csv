@@ -1,0 +1,7 @@
+Scenario,Selected,Val MAE,Test MAE (selected),Oracle (best on test),Oracle MAE,Rank of selected (of 20),Fixed baseline MAE,Naive MAE
+random_5,Forward Fill + Random Forest,0.381,0.338,Forward Fill + XGBoost,0.336,6,0.373,0.397
+block_5,KNN + Random Forest,0.381,0.337,Seasonal Fill + XGBoost,0.334,6,0.37,0.396
+random_10,Forward Fill + Random Forest,0.388,0.346,Forward Fill + XGBoost,0.343,3,0.387,0.404
+block_10,KNN + Random Forest,0.39,0.342,KNN + SVR,0.338,4,0.385,0.408
+random_20,KNN + XGBoost,0.41,0.358,KNN + SVR,0.356,2,0.415,0.424
+block_20,KNN + XGBoost,0.409,0.353,KNN + SVR,0.348,2,0.407,0.428

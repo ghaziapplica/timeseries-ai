@@ -1,0 +1,7 @@
+Scenario,Imputation,Model,Val MAE
+random_5,Forward Fill,Random Forest,0.381
+block_5,KNN,Random Forest,0.381
+random_10,Forward Fill,Random Forest,0.388
+block_10,KNN,Random Forest,0.39
+random_20,KNN,XGBoost,0.41
+block_20,KNN,XGBoost,0.409
